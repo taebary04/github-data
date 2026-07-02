@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>GitHub 유용한 정보</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    section {
+      display: none;
+      animation: fadeSlide 0.6s ease;
+    }
+    section.active {
+      display: block;
+    }
+
+    .intro-container {
+      display: flex;
+      gap: 40px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 25px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      padding: 40px;
+      width: 380px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #24292e;
+    }
+    p {
+      font-size: 16px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    code {
+      background: #e1e4e8;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #24292e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background: #586069;
+      transform: scale(1.05);
+    }
+
+    nav {
+      background: #24292e;
+      padding: 12px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex; /* 항상 보이도록 */
+      align-items: center;
+      z-index: 1000;
+      justify-content: space-between;
+    }
+    nav h1 {
+      color: white;
+      font-size: 20px;
+      margin: 0;
+      cursor: pointer; /* 클릭 가능 */
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      margin-left: 15px;
+    }
+    nav ul li button {
+      background: #444c56;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      font-size: 15px;
+    }
+    nav ul li button:hover {
+      background: #586069;
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeSlide {
+      from {opacity: 0; transform: translateX(30px);}
+      to {opacity: 1; transform: translateX(0);}
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 메뉴 -->
+  <nav id="menu">
+    <!-- 좌측 상단 GitHub 텍스트 -->
+    <h1 onclick="goHome()">GitHub</h1>
+    <ul>
+      <li><button onclick="showSection('upload')">올리는 법</button></li>
+      <li><button onclick="showSection('clone')">받아오기</button></li>
+      <li><button onclick="showSection('share')">공유하기</button></li>
+      <li><button onclick="showSection('tips')">팁</button></li>
+    </ul>
+  </nav>
+
+  <!-- 인트로 화면 -->
+  <section id="intro" class="active">
+    <div class="intro-container">
+      <div class="card">
+        <h1>🚀 GitHub Guide</h1>
+        <p>GitHub 기본 사용법을 단계별로 배워보세요.</p>
+        <button onclick="showSection('upload')">시작하기</button>
+      </div>
+      <div class="card">
+        <h1>📚 학습 자료</h1>
+        <p>추가 팁과 명령어 모음으로 더 깊게 학습하세요.</p>
+        <button onclick="showSection('tips')">바로가기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 올리는 법 -->
+  <section id="upload">
+    <div class="card">
+      <h1>📤 올리는 법 (Push)</h1>
+      <p>1. <code>git init</code> : 프로젝트 초기화</p>
+      <p>2. <code>git add .</code> : 변경 파일 추가</p>
+      <p>3. <code>git commit -m "메시지"</code> : 커밋 작성</p>
+      <p>4. <code>git remote add origin [주소]</code> : 원격 저장소 연결</p>
+      <p>5. <code>git push origin main</code> : 업로드</p>
+    </div>
+  </section>
+
+  <!-- 받아오기 -->
+  <section id="clone">
+    <div class="card">
+      <h1>📥 받아오기 (Clone)</h1>
+      <p><code>git clone [저장소 주소]</code> 명령어로 다른 사람의 프로젝트를 내 컴퓨터에 복사할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- 공유하기 -->
+  <section id="share">
+    <div class="card">
+      <h1>🤝 프로젝트 공유하기</h1>
+      <p>1. GitHub에 저장소를 만든다.</p>
+      <p>2. 팀원에게 저장소 주소를 공유한다.</p>
+      <p>3. 팀원은 <code>git clone</code>으로 받아온 뒤, 각자 브랜치를 만들어 작업한다.</p>
+      <p>4. Pull Request(PR)를 통해 코드 리뷰 및 병합 진행.</p>
+    </div>
+  </section>
+
+  <!-- 팁 -->
+  <section id="tips">
+    <div class="card">
+      <h1>💡 유용한 팁</h1>
+      <p>✔️ <code>git status</code> : 현재 상태 확인</p>
+      <p>✔️ <code>git log</code> : 커밋 기록 확인</p>
+      <p>✔️ <code>git branch</code> : 브랜치 목록 확인</p>
+      <p>✔️ <code>git pull</code> : 최신 코드 가져오기</p>
+    </div>
+  </section>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.body.style.background = '#f9f9f9';
+    }
+
+    function goHome() {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById('intro').classList.add('active');
+      document.body.style.background = "url('https://source.unsplash.com/1600x900/?technology,code') no-repeat center center";
+      document.body.style.backgroundSize = "cover";
+    }
+  </script>
+</body>
+</html>
+
